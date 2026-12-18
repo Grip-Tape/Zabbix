@@ -5,12 +5,20 @@ This code space is for the Zabbix Templates I created. They were created in Zabb
 
 ## Cambium Networks
 
- - ePMP Family Radios
- - cnMatrix family switches
- - PMP Family Radios
+  - ePMP Family Radios
+  - cnMatrix family switches
+  - PMP Family Radios
 
  ## CyberPower PDU
 
+  - Environmental Sensor 
+  - PDU31001 Monitored PDU Series
+  - PDU31001 Monitored PDU Series
+
  ## MikroTik
 
+ - PSU
+
  ## Aviat
+
+  - WTM 4000 Series
