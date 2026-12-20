@@ -1,7 +1,7 @@
 # Zabbix
 Zabbix Templates
 
-This code space is for the Zabbix Templates I created. They were created in Zabbix 6.4 but, you should be able to import into 7 without too much hassle  
+This code space is for some useful Zabbix Templates - They were created in Zabbix 6.4 but, you should be able to import into 7 without too much hassle  
 
 ## Cambium Networks
 
@@ -22,3 +22,7 @@ This code space is for the Zabbix Templates I created. They were created in Zabb
  ## Aviat
 
   - WTM 4000 Series
+
+## Eltek
+
+  - Flatpack S
