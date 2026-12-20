@@ -1,0 +1,129 @@
+zabbix_export:
+  version: '6.4'
+  template_groups:
+    - uuid: 9e7e69c7d3af4e48930cc660812a5cc2
+      name: 'Bolt Backhauls'
+  templates:
+    - uuid: 7f04fcd7bd324eb990ee7869726a9cdc
+      template: 'Aviat WTM 4000'
+      name: 'Aviat WTM 4000'
+      description: 'Aviat WTM 4000 Capacity, Modulation and RSL'
+      groups:
+        - name: 'Bolt Backhauls'
+      items:
+        - uuid: e89bd9d471c5424483929a1177ab0581
+          name: 'Tx Capacity'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.2509.9.3.2.1.1.11.59
+          key: aviatModemCurCapacityTx
+          delay: 15m
+          value_type: FLOAT
+          description: 'Current capacity in the transmit direction.'
+          preprocessing:
+            - type: STR_REPLACE
+              parameters:
+                - K
+                - M
+        - uuid: 3d9f2e039bd34d9da788b929e56929e6
+          name: 'Current Modulation'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.2509.9.3.2.1.1.13.59
+          key: aviatModemCurModulationTx
+          delay: 15m
+          valuemap:
+            name: 'Current Modulation'
+        - uuid: 084fb22e3f4c4d8a8f822a1e4bf16936
+          name: 'Current RSL'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.2509.9.15.2.2.1.4.59
+          key: aviatRxPerformRslReadingCurrent
+          delay: 15m
+          value_type: FLOAT
+          units: dBm
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.1'
+      dashboards:
+        - uuid: 44b8d33890a74cb5bd19244847045a09
+          name: 'Aviat WTM Modulation & RSL'
+          display_period: '3600'
+          auto_start: 'NO'
+          pages:
+            - widgets:
+                - type: graph
+                  name: RSL
+                  width: '24'
+                  height: '5'
+                  fields:
+                    - type: ITEM
+                      name: itemid
+                      value:
+                        host: 'Aviat WTM 4000'
+                        key: aviatRxPerformRslReadingCurrent
+                    - type: INTEGER
+                      name: source_type
+                      value: '1'
+                - type: graph
+                  name: Modulation
+                  'y': '5'
+                  width: '12'
+                  height: '4'
+                  fields:
+                    - type: ITEM
+                      name: itemid
+                      value:
+                        host: 'Aviat WTM 4000'
+                        key: aviatModemCurModulationTx
+                    - type: INTEGER
+                      name: source_type
+                      value: '1'
+                - type: graph
+                  name: Capacity
+                  x: '12'
+                  'y': '5'
+                  width: '12'
+                  height: '4'
+                  fields:
+                    - type: ITEM
+                      name: itemid
+                      value:
+                        host: 'Aviat WTM 4000'
+                        key: aviatModemCurCapacityTx
+                    - type: INTEGER
+                      name: source_type
+                      value: '1'
+      valuemaps:
+        - uuid: 13493200a21246918e19c57d7a3e44af
+          name: 'Current Modulation'
+          mappings:
+            - value: '2'
+              newvalue: Qpsk
+            - value: '3'
+              newvalue: 16qam
+            - value: '4'
+              newvalue: 32qam
+            - value: '5'
+              newvalue: 64qam
+            - value: '6'
+              newvalue: 128qam
+            - value: '7'
+              newvalue: 256qam
+            - value: '8'
+              newvalue: 512qam
+            - value: '9'
+              newvalue: 1024qam
+            - value: '10'
+              newvalue: 256qamHG
+            - value: '11'
+              newvalue: 512qamHG
+            - value: '12'
+              newvalue: 1024qamHG
+            - value: '13'
+              newvalue: 2048qam
+            - value: '14'
+              newvalue: 4096qam
+            - value: '15'
+              newvalue: QuarterQpsk
+            - value: '16'
+              newvalue: HalfQpsk
