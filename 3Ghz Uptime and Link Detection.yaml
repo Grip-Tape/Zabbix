@@ -1,0 +1,102 @@
+zabbix_export:
+  version: '6.4'
+  template_groups:
+    - uuid: 30a96e3d9009436f959f017ef90fa124
+      name: 'Cambium Templates'
+  templates:
+    - uuid: 936d0a1237ce473da16b715b797f3858
+      template: '3Ghz Uptime and Link Detection'
+      name: '3Ghz Uptime and Link Detection'
+      templates:
+        - name: SmokePing
+      groups:
+        - name: 'Cambium Templates'
+      items:
+        - uuid: cdb296e57a6442ffba55073a1b669b23
+          name: 'Link Detected'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.161.19.3.3.1.92.0
+          key: fecStatLinkDetected
+          delay: 1h
+        - uuid: 6dda9bbc34f64888b382970a45ef550b
+          name: 'Link Lost'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.161.19.3.3.1.91.0
+          key: fecStatLinkLost
+          delay: 1h
+        - uuid: b6254f9c11c74a7e9f99ad3c8e0752e3
+          name: 'System uptime'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.2.1.1.3.0
+          key: sysuptime
+          delay: 1h
+          units: uptime
+          preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - ''
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
+            - type: MULTIPLIER
+              parameters:
+                - '0.01'
+      dashboards:
+        - uuid: d2948dfd68a147eca43aa9a256d021c9
+          name: 'PMP Latency and Link Stats'
+          pages:
+            - widgets:
+                - type: graph
+                  width: '24'
+                  height: '4'
+                  fields:
+                    - type: GRAPH
+                      name: graphid
+                      value:
+                        host: '3Ghz Uptime and Link Detection'
+                        name: 'Link Lost and Link Detected'
+                - type: graph
+                  'y': '4'
+                  width: '24'
+                  height: '4'
+                  fields:
+                    - type: GRAPH
+                      name: graphid
+                      value:
+                        host: '3Ghz Uptime and Link Detection'
+                        name: Uptime
+                - type: graph
+                  'y': '8'
+                  width: '24'
+                  height: '6'
+                  fields:
+                    - type: GRAPH
+                      name: graphid
+                      value:
+                        host: '3Ghz Uptime and Link Detection'
+                        name: SmokePing
+                    - type: INTEGER
+                      name: show_legend
+                      value: '0'
+  graphs:
+    - uuid: 16fd3f89d013400584a948d569746485
+      name: 'Link Lost and Link Detected'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: '3Ghz Uptime and Link Detection'
+            key: fecStatLinkDetected
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: '3Ghz Uptime and Link Detection'
+            key: fecStatLinkLost
+    - uuid: 28690292f4aa4facbf0798c00d28064e
+      name: Uptime
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: '3Ghz Uptime and Link Detection'
+            key: sysuptime

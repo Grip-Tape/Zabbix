@@ -1,0 +1,109 @@
+zabbix_export:
+  version: '6.4'
+  template_groups:
+    - uuid: c2bc876aca264bef8164d0d8442ade90
+      name: 'Smoke Ping ICMP'
+  templates:
+    - uuid: a87c1905b8c0427b9e7b2045128a9dac
+      template: SmokePing
+      name: SmokePing
+      groups:
+        - name: 'Smoke Ping ICMP'
+      items:
+        - uuid: 00d44862bb054653bebf03640c5f2ff0
+          name: SmallLoss
+          type: SIMPLE
+          key: 'icmppingloss[,5,1000,68,500]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          units: '%'
+          tags:
+            - tag: Application
+              value: ICMP
+        - uuid: 19f76f4c892944d0948a8c62605dadd4
+          name: LargeLoss
+          type: SIMPLE
+          key: 'icmppingloss[,5,1000,1424,500]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          units: '%'
+          tags:
+            - tag: Application
+              value: ICMP
+        - uuid: 9d7437d6dafa4a76bb312be346e5b85a
+          name: SmallLatency
+          type: SIMPLE
+          key: 'icmppingsec[,5,1000,68,500]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          units: s
+          tags:
+            - tag: Application
+              value: ICMP
+        - uuid: fcddeedfb98d4be58047f089bd0b2888
+          name: LargeLatency
+          type: SIMPLE
+          key: 'icmppingsec[,5,1000,1424,500]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          units: s
+          tags:
+            - tag: Application
+              value: ICMP
+  graphs:
+    - uuid: e6f318eb5d2f4970b4ce37bcec5c2258
+      name: SmokePing
+      height: '360'
+      percent_left: '50'
+      graph_items:
+        - drawtype: GRADIENT_LINE
+          color: BA68C8
+          calc_fnc: MAX
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,1424,500]'
+        - sortorder: '1'
+          color: BF00FF
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,1424,500]'
+        - sortorder: '2'
+          color: E1BEE7
+          calc_fnc: MIN
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,1424,500]'
+        - sortorder: '3'
+          drawtype: GRADIENT_LINE
+          color: 26A69A
+          calc_fnc: MAX
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,68,500]'
+        - sortorder: '4'
+          color: 00FFBF
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,68,500]'
+        - sortorder: '5'
+          color: B2DFDB
+          calc_fnc: MIN
+          item:
+            host: SmokePing
+            key: 'icmppingsec[,5,1000,68,500]'
+        - sortorder: '6'
+          color: 00FF00
+          yaxisside: RIGHT
+          item:
+            host: SmokePing
+            key: 'icmppingloss[,5,1000,1424,500]'
+        - sortorder: '7'
+          color: FF0080
+          yaxisside: RIGHT
+          item:
+            host: SmokePing
+            key: 'icmppingloss[,5,1000,68,500]'

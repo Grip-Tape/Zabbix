@@ -1,0 +1,150 @@
+zabbix_export:
+  version: '6.4'
+  template_groups:
+    - uuid: 8c1a7859a2144e78b93f1c135832266c
+      name: 'CyberPower PDUs'
+    - uuid: 30a96e3d9009436f959f017ef90fa124
+      name: 'CyberPower Templates'
+  templates:
+    - uuid: 6e915cf51beb40538c622257723ae16e
+      template: 'CyberPower PDU'
+      name: 'CyberPower PDU'
+      groups:
+        - name: 'CyberPower PDUs'
+        - name: 'CyberPower Templates'
+      items:
+        - uuid: 72aa7ad54b9346e6b5fcf7dc1380b910
+          name: 'Peak Load'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.6.3.4.1.7.1
+          key: ePDU2DeviceStatusPeakLoadTimestamp
+          trends: '0'
+          value_type: TEXT
+          description: 'Indicates the date and time that peak load occurred.'
+        - uuid: d2f83c6914af4ce295dd3aae3c3a8b43
+          name: 'Active Power'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.7.1
+          key: ePDULoadStatusActivePower
+          units: watts
+          description: |
+            Getting this OID will return the phase/bank active power measured
+            in watts.
+        - uuid: 691b05bc31104fcbbe4fd5c400fff73f
+          name: 'Load Status'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.10.1
+          key: ePDULoadStatusEnergy
+          value_type: FLOAT
+          units: kilowatt-hours
+          description: |
+            Getting this OID will return the phase/bank apparent power measured
+            in 0.1 kilowatt-hours.
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.1'
+        - uuid: bc5fde9787954bb99872326709edd766
+          name: 'Load Reset Time'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.11.1
+          key: ePDULoadStatusEnergyStartTime
+          trends: '0'
+          value_type: TEXT
+          description: |
+            Getting this OID will return the date and time of the last energy
+            meter reset
+        - uuid: afe00475cf5746db9ea8e573bbff0b4a
+          name: 'Device Load'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.2.1
+          key: ePDULoadStatusLoad
+          value_type: FLOAT
+          units: Amps
+          description: |
+            Getting this OID will return the phase/bank load measured
+            in tenths of Amps.
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.1'
+        - uuid: c919e655295f4fa2a9aa34998e70a392
+          name: 'Power Factor'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.9.1
+          key: ePDULoadStatusPowerFactor
+          value_type: FLOAT
+          units: kVA
+          description: |
+            Getting this OID will return power factor of the output measured in hundredths.
+            A value of 100 representing a unity power factor (1.00).
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.01'
+        - uuid: f7ca0f6c9df64cd49d5c439e422709af
+          name: 'Load Status Voltage'
+          type: SNMP_AGENT
+          snmp_oid: .1.3.6.1.4.1.3808.1.1.3.2.3.1.1.6.1
+          key: ePDULoadStatusVoltage
+          value_type: FLOAT
+          units: volts
+          description: |
+            Getting this OID will return the phase/bank voltage measured
+            in 0.1 volts.
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.1'
+        - uuid: 63cdc465ba62446198807c23d1e9ecf2
+          name: 'PDU Uptime'
+          type: SNMP_AGENT
+          snmp_oid: 1.3.6.1.2.1.1.3.0
+          key: 'system.net.uptime[sysUpTime.0]'
+          units: uptime
+          description: 'Shows PDU uptime.'
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.01'
+      discovery_rules:
+        - uuid: 25b9f35d60894916afd2455dbddc7e7a
+          name: 'Outlet Discovery'
+          type: SNMP_AGENT
+          snmp_oid: 'discovery[{#RECEPNAME}, .1.3.6.1.4.1.3808.1.1.3.3.4.3.1.2]'
+          key: ePDUOutletConfigMonitoredName
+          delay: 1h
+          description: |
+            The name of the Monitored Outlet. The maximum string size is device dependent.
+            An error will be returned if the set request exceeds the max size.
+          item_prototypes:
+            - uuid: 31fcd4cfc17a41358b840582d1882a5a
+              name: 'Outlet: {#RECEPNAME}:'
+              type: SNMP_AGENT
+              snmp_oid: '.1.3.6.1.4.1.3808.1.1.3.3.4.3.1.2.{#SNMPINDEX}'
+              key: 'ePDUOutletConfigMonitoredName[{#SNMPINDEX}]'
+              delay: 1d
+              trends: '0'
+              value_type: TEXT
+            - uuid: 83eec57cb884436cb445ef35f797cb9c
+              name: 'Outlet Load: {#RECEPNAME}:'
+              type: SNMP_AGENT
+              snmp_oid: '.1.3.6.1.4.1.3808.1.1.3.3.5.1.1.7.{#SNMPINDEX}'
+              key: 'ePDUOutletStatusLoad[{#SNMPINDEX}]'
+              delay: 5m
+              value_type: FLOAT
+              units: amps
+              description: 'Getting this OID will return the measured Outlet load for an Outlet Monitored Rack PDU in tenths of Amps.'
+              preprocessing:
+                - type: MULTIPLIER
+                  parameters:
+                    - '0.1'
+          graph_prototypes:
+            - uuid: 4d65f1a4607943989b55719dff05c9fa
+              name: 'Outlet Load & Power: {#RECEPNAME}:'
+              graph_items:
+                - color: 199C0D
+                  calc_fnc: ALL
+                  item:
+                    host: 'CyberPower PDU'
+                    key: 'ePDUOutletStatusLoad[{#SNMPINDEX}]'
