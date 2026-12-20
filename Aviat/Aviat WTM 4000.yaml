@@ -2,14 +2,14 @@ zabbix_export:
   version: '6.4'
   template_groups:
     - uuid: 9e7e69c7d3af4e48930cc660812a5cc2
-      name: 'Bolt Backhauls'
+      name: 'Aviat WTM 4000'
   templates:
     - uuid: 7f04fcd7bd324eb990ee7869726a9cdc
       template: 'Aviat WTM 4000'
       name: 'Aviat WTM 4000'
       description: 'Aviat WTM 4000 Capacity, Modulation and RSL'
       groups:
-        - name: 'Bolt Backhauls'
+        - name: 'Aviat WTM 4000'
       items:
         - uuid: e89bd9d471c5424483929a1177ab0581
           name: 'Tx Capacity'
