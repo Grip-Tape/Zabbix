@@ -130,46 +130,46 @@ zabbix_export:
               graph_items:
                 - color: 199C0D
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTADLRSSI[{#SNMPINDEX}]'
                 - sortorder: '1'
                   color: 00BFFF
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTAULRSSI[{#SNMPINDEX}]'
                 - sortorder: '2'
                   color: 199C0E
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTADLSNR[{#SNMPINDEX}]'
                 - sortorder: '3'
                   color: 00BFF0
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTAULSNR[{#SNMPINDEX}]'
             - uuid: f60464e164424935b67dee5a3fd13e2b
               name: 'RSSI: {#HOSTNAME} - {#SMMODEL}'
               graph_items:
                 - color: 1A7C11
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTADLRSSI[{#SNMPINDEX}]'
                 - sortorder: '1'
                   color: 2774A4
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTAULRSSI[{#SNMPINDEX}]'
             - uuid: 6eab897617604a5f8bfec7a74b39b6b5
               name: 'SNR: {#HOSTNAME} - {#SMMODEL}'
               graph_items:
                 - color: 1A7C11
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTADLSNR[{#SNMPINDEX}]'
                 - sortorder: '1'
                   color: 2774A4
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'connectedSTAULSNR[{#SNMPINDEX}]'
         - uuid: dd207a3ab4ef49538eb04f6932a79048
           name: 'TDD Stats Table'
@@ -266,12 +266,12 @@ zabbix_export:
               graph_items:
                 - color: 1A7C11
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'dlWLanPerUserKbitCount[{#SNMPINDEX}]'
                 - sortorder: '1'
                   color: 2774A4
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'ulWLanPerUserKbitCount[{#SNMPINDEX}]'
             - uuid: c08d935369474ffd9c8f60dad04a6abd
               name: 'Retransmissions: {#HOSTNAME}: - {#SMMODEL}'
@@ -279,7 +279,7 @@ zabbix_export:
                 - drawtype: GRADIENT_LINE
                   color: 199C0D
                   item:
-                    host: 'Cambium ePMP TESTING'
+                    host: 'Cambium ePMP'
                     key: 'dlWLanPerUserRetransmitPacketPercent[{#SNMPINDEX}]'
       dashboards:
         - uuid: 1b080ce5591c4d1cb0269770988d06ca
@@ -297,7 +297,7 @@ zabbix_export:
                     - type: GRAPH_PROTOTYPE
                       name: graphid
                       value:
-                        host: 'Cambium ePMP TESTING'
+                        host: 'Cambium ePMP'
                         name: 'Network Traffic: {#HOSTNAME}: - {#SMMODEL}'
                 - type: graphprototype
                   name: Retransmissions
@@ -311,7 +311,7 @@ zabbix_export:
                     - type: GRAPH_PROTOTYPE
                       name: graphid
                       value:
-                        host: 'Cambium ePMP TESTING'
+                        host: 'Cambium ePMP'
                         name: 'Retransmissions: {#HOSTNAME}: - {#SMMODEL}'
                 - type: graphprototype
                   name: 'Stacked SNR & RSSI'
@@ -325,7 +325,7 @@ zabbix_export:
                     - type: GRAPH_PROTOTYPE
                       name: graphid
                       value:
-                        host: 'Cambium ePMP TESTING'
+                        host: 'Cambium ePMP'
                         name: 'RSSI & SNR: {#HOSTNAME} - {#SMMODEL}'
                 - type: graphprototype
                   name: 'RSSI:'
@@ -339,7 +339,7 @@ zabbix_export:
                     - type: GRAPH_PROTOTYPE
                       name: graphid
                       value:
-                        host: 'Cambium ePMP TESTING'
+                        host: 'Cambium ePMP'
                         name: 'RSSI: {#HOSTNAME} - {#SMMODEL}'
                 - type: graphprototype
                   name: SNR
@@ -354,7 +354,7 @@ zabbix_export:
                     - type: GRAPH_PROTOTYPE
                       name: graphid
                       value:
-                        host: 'Cambium ePMP TESTING'
+                        host: 'Cambium ePMP'
                         name: 'SNR: {#HOSTNAME} - {#SMMODEL}'
       valuemaps:
         - uuid: fa6e996c9a8a48d5a53a9f0d567f6157
